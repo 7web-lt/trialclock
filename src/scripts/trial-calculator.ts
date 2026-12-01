@@ -158,15 +158,29 @@ export function initTrialCalculator(root: HTMLElement): void {
     const sharedStart = params.get(URL_PARAMS.startDate);
     const sharedDays = params.get(URL_PARAMS.durationDays);
     const sharedReminder = params.get(URL_PARAMS.reminder);
+    if (sharedStart === null && sharedDays === null) {
+      if (window.location.hash !== '' && current) {
+        // An in-page anchor (e.g. the skip link) replaced the trial fragment; restore it.
+        updateUrl(current);
+        return;
+      }
+      if (window.location.hash === '') {
+        startInput.value = '';
+        durationInput.value = '';
+        reminderSelect.value = DEFAULT_REMINDER;
+        clearErrors();
+        clearResult();
+      }
+      syncPresets();
+      return;
+    }
     reminderSelect.value =
       sharedReminder && REMINDER_CHOICES.some((choice) => String(choice.value) === sharedReminder)
         ? sharedReminder
         : DEFAULT_REMINDER;
-    if (sharedStart !== null || sharedDays !== null) {
-      startInput.value = sharedStart ?? '';
-      durationInput.value = sharedDays ?? '';
-      calculate({ fromUser: false });
-    }
+    startInput.value = sharedStart ?? '';
+    durationInput.value = sharedDays ?? '';
+    calculate({ fromUser: false });
     syncPresets();
   }
 
