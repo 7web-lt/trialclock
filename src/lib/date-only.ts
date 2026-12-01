@@ -41,17 +41,21 @@ function fromUtcMs(ms: number): DateParts {
   };
 }
 
-export function parseDateOnly(value: string): DateParts | null {
+function parseCalendarDate(value: string): DateParts | null {
   const match = DATE_PATTERN.exec(value.trim());
   if (!match) return null;
 
   const parts = { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) };
-  if (parts.year < MIN_YEAR || parts.year > MAX_YEAR) return null;
-
   const roundTrip = fromUtcMs(toUtcMs(parts));
   const isRealDate =
     roundTrip.year === parts.year && roundTrip.month === parts.month && roundTrip.day === parts.day;
   return isRealDate ? parts : null;
+}
+
+/** Parses user input: a real calendar date within the supported year range. */
+export function parseDateOnly(value: string): DateParts | null {
+  const parts = parseCalendarDate(value);
+  return parts && parts.year >= MIN_YEAR && parts.year <= MAX_YEAR ? parts : null;
 }
 
 export function isValidDateOnly(value: string): boolean {
@@ -63,7 +67,7 @@ export function formatDateOnly({ year, month, day }: DateParts): DateOnly {
 }
 
 function requireDate(value: DateOnly): DateParts {
-  const parts = parseDateOnly(value);
+  const parts = parseCalendarDate(value);
   if (!parts) throw new RangeError(`Invalid calendar date: ${value}`);
   return parts;
 }

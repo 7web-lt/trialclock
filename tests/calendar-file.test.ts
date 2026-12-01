@@ -12,6 +12,7 @@ describe('reminderDate', () => {
 
   it('never goes before the trial start', () => {
     expect(reminderDate(calculateTrial({ startDate: '2025-03-01', durationDays: 2 }), 7)).toBe('2025-03-01');
+    expect(reminderDate(calculateTrial({ startDate: '1900-01-01', durationDays: 1 }), 7)).toBe('1900-01-01');
   });
 });
 

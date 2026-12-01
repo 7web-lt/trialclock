@@ -64,6 +64,12 @@ describe('calculateTrial', () => {
     });
   });
 
+  it('computes results past the input year range', () => {
+    const result = calculateTrial({ startDate: '2999-12-31', durationDays: 365 });
+    expect(result.expectedFirstChargeDate).toBe('3000-12-31');
+    expect(formatDisplayDate(result.expectedFirstChargeDate)).toBe('Wednesday, December 31, 3000');
+  });
+
   it('stays correct across DST changes', () => {
     expect(addDays('2025-03-08', 2)).toBe('2025-03-10');
     expect(addDays('2025-10-25', 2)).toBe('2025-10-27');
