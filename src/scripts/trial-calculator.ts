@@ -164,7 +164,8 @@ export function initTrialCalculator(root: HTMLElement): void {
         updateUrl(current);
         return;
       }
-      if (window.location.hash === '') {
+      if (window.location.hash === '' && current) {
+        // Navigated back from a trial fragment (e.g. a shared link); drop its stale result.
         startInput.value = '';
         durationInput.value = '';
         reminderSelect.value = DEFAULT_REMINDER;
