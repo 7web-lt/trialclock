@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrialCalculator from '../components/TrialCalculator.astro';
+import Faq from '../components/Faq.astro';
+import { ASSUMPTION_TEXT, SITE_NAME } from '../site';
+
+const title = 'Free Trial End Date Calculator – When Will I Be Charged? | TrialClock';
+const description =
+  'Enter your free trial start date and length to see your last free day and expected first charge date. Add a reminder to your calendar. No sign-up, nothing stored.';
+
+const faqItems = [
+  {
+    question: 'Is the first charge date guaranteed?',
+    answer:
+      'No. TrialClock gives an estimate based on one clear rule: the start date counts as day 1. Providers can count from the exact sign-up time, use a different time zone, or bill at the moment the trial ends. Check the renewal date in your account or confirmation email.',
+  },
+  {
+    question: 'Why is the last free day one day before the charge?',
+    answer:
+      'A 7-day trial that starts on the 1st covers the 1st through the 7th. The paid period, and the expected first charge, begins on the 8th. Cancel before the end of the last free day to be safe.',
+  },
+  {
+    question: 'Does TrialClock store or send my dates anywhere?',
+    answer:
+      'No. The calculation runs entirely in your browser. Your dates are not sent to a server or saved. A shared link contains the dates only because you chose to copy or share it.',
+  },
+  {
+    question: 'How does the calendar reminder work?',
+    answer:
+      'Add to calendar downloads a standard .ics file with an all-day event on the reminder day you chose. Open it with Google Calendar, Apple Calendar, Outlook or any other calendar app. TrialClock does not send emails or notifications itself.',
+  },
+  {
+    question: 'What if my trial is measured in weeks or months?',
+    answer:
+      'Convert it to days. One week is 7 days and two weeks are 14 days. For a one-month trial, check how many days your provider counts; it is often 30 days, but some providers renew on the same calendar date the next month.',
+  },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: SITE_NAME,
+  url: Astro.site?.href,
+  description,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<BaseLayout title={title} description={description} structuredData={structuredData}>
+  <h1>Free trial end date calculator</h1>
+  <p class="lead">
+    Find your last free day and the date you can expect the first charge, then save a calendar reminder so the trial
+    does not renew by surprise.
+  </p>
+
+  <TrialCalculator />
+
+  <section class="prose" aria-labelledby="how-heading">
+    <h2 id="how-heading">How TrialClock calculates your dates</h2>
+    <p>{ASSUMPTION_TEXT}</p>
+    <ul>
+      <li><strong>Last free day</strong> = start date + trial length − 1 day</li>
+      <li><strong>Expected first charge</strong> = start date + trial length</li>
+    </ul>
+    <p>
+      <strong>Example:</strong> a 7-day trial that starts on March 1 has its last free day on March 7. The first charge
+      is expected on March 8.
+    </p>
+    <p>
+      Dates are treated as calendar days, so the result is the same in every time zone and handles month ends, year
+      ends and leap years. Read <a href="/how-trial-periods-work/">how trial periods work</a> to see why providers can
+      differ, or use the <a href="/free-trial-cancellation-guide/">free trial cancellation guide</a> before you cancel.
+    </p>
+  </section>
+
+  <Faq items={faqItems} />
+</BaseLayout>

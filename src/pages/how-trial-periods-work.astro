@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ASSUMPTION_TEXT } from '../site';
+
+const title = 'How Free Trial Periods Work: Start, End and First Charge | TrialClock';
+const description =
+  'Learn the difference between a trial start date, last free day and first charge date, and why providers calculate trial end dates differently.';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'How free trial periods work',
+  description,
+  url: new URL('/how-trial-periods-work/', Astro.site).href,
+};
+---
+
+<BaseLayout title={title} description={description} ogType="article" structuredData={structuredData}>
+  <article class="prose">
+    <h1>How free trial periods work</h1>
+    <p class="lead">
+      A free trial has three dates that matter: when it starts, the last day you can use it for free, and when the
+      first payment is taken. Knowing which is which helps you cancel in time.
+    </p>
+
+    <h2>The three dates</h2>
+    <table>
+      <thead>
+        <tr><th scope="col">Date</th><th scope="col">What it means</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Start date</td>
+          <td>The day the trial begins, usually the day you sign up and add a payment method.</td>
+        </tr>
+        <tr>
+          <td>Last free day</td>
+          <td>The final day covered by the trial. Cancel by this day if you do not want to pay.</td>
+        </tr>
+        <tr>
+          <td>First charge date</td>
+          <td>The day the paid subscription begins and the first payment is usually taken.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>The rule TrialClock uses</h2>
+    <p>{ASSUMPTION_TEXT}</p>
+    <p>
+      With that rule, the start date is day 1. A 14-day trial starting on June 10 covers June 10 to June 23, and the
+      first charge is expected on June 24. The <a href="/">trial calculator</a> applies this rule for you.
+    </p>
+
+    <h2>Why your provider may differ</h2>
+    <ul>
+      <li>
+        <strong>Exact sign-up time.</strong> Some services count the trial in hours from the moment you subscribed. If
+        you signed up at 9 pm, the trial may end at 9 pm on the last day rather than at midnight.
+      </li>
+      <li>
+        <strong>Time zones.</strong> A provider may use its own time zone or UTC, which can move the end by a day for
+        you.
+      </li>
+      <li>
+        <strong>Day 0 versus day 1.</strong> Some providers treat the sign-up day as day 0, which makes the trial
+        effectively one day longer.
+      </li>
+      <li>
+        <strong>Monthly trials.</strong> A "one month" trial may be 30 days, 31 days, or renew on the same calendar
+        date the next month.
+      </li>
+      <li>
+        <strong>Charge timing.</strong> Some services charge at the moment the trial ends; others charge later that
+        day or bill in advance. App stores may also start renewal processing up to a day early.
+      </li>
+    </ul>
+
+    <h2>Where to find your exact date</h2>
+    <ul>
+      <li>The confirmation email you received when you started the trial.</li>
+      <li>The subscription or billing page in your account settings.</li>
+      <li>The subscriptions section of the App Store or Google Play, if you subscribed through an app.</li>
+      <li>The provider's terms or help center page about trials.</li>
+    </ul>
+
+    <p class="notice">
+      If your provider shows a different date, trust the provider. Use TrialClock as a quick estimate and a reminder,
+      not as a guarantee.
+    </p>
+
+    <p><a class="cta" href="/">Calculate your trial dates</a></p>
+  </article>
+</BaseLayout>

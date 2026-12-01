@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Privacy | TrialClock';
+const description =
+  'TrialClock calculates trial dates in your browser. Your dates are not sent to a server or stored, and there are no accounts.';
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="prose">
+    <h1>Privacy</h1>
+    <p class="lead">Short version: TrialClock does not collect or store the dates you enter.</p>
+
+    <h2>The calculator</h2>
+    <ul>
+      <li>All calculations run in your browser. The dates you enter are not sent to our server.</li>
+      <li>There are no accounts, sign-ups, or user profiles.</li>
+      <li>
+        Calendar files (.ics) are created on your device and downloaded directly. They are not uploaded anywhere.
+      </li>
+      <li>
+        When you calculate, your start date and trial length are added to the part of the page address after the
+        <code>#</code> sign so you can bookmark or share the result. Browsers do not send that part to our server, so it
+        stays on your device unless you choose to share the link.
+      </li>
+    </ul>
+
+    <h2>Hosting</h2>
+    <p>
+      TrialClock is served as static files from a content delivery network. Like any web host, the provider may process
+      standard technical data such as IP addresses and request logs to deliver and protect the site.
+    </p>
+
+    <h2>Analytics and cookies</h2>
+    <p>
+      TrialClock currently does not use analytics or advertising cookies. If we add analytics in the future, it will
+      only run after you give consent where required, it will never receive the dates you enter, and this page will be
+      updated first.
+    </p>
+
+  </article>
+</BaseLayout>

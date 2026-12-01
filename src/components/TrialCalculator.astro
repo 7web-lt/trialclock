@@ -1,0 +1,194 @@
+---
+import ResultPanel from './ResultPanel.astro';
+import { MAX_DURATION_DAYS, MIN_DURATION_DAYS } from '../lib/date-only';
+
+const presets = [7, 14, 30, 90];
+---
+
+<div class="calculator" data-trial-calculator>
+  <form class="card" novalidate aria-labelledby="form-heading" data-form>
+    <h2 id="form-heading">Enter your trial details</h2>
+
+    <div class="error-summary" role="alert" tabindex="-1" hidden data-error-summary>
+      <p><strong>Please fix the following:</strong></p>
+      <ul data-error-list></ul>
+    </div>
+
+    <div class="field">
+      <label for="start-date">Trial start date</label>
+      <p class="hint" id="start-date-hint">The day you signed up or the trial began.</p>
+      <div class="input-row">
+        <input
+          id="start-date"
+          name="start"
+          type="date"
+          required
+          min="1900-01-01"
+          max="2999-12-31"
+          placeholder="YYYY-MM-DD"
+          aria-describedby="start-date-hint start-date-error"
+        />
+        <button type="button" class="button secondary" data-action="today">Use today</button>
+      </div>
+      <p class="error" id="start-date-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="duration-days">Trial length (days)</label>
+      <p class="hint" id="duration-days-hint">A whole number from {MIN_DURATION_DAYS} to {MAX_DURATION_DAYS}.</p>
+      <input
+        id="duration-days"
+        name="days"
+        type="number"
+        inputmode="numeric"
+        required
+        min={MIN_DURATION_DAYS}
+        max={MAX_DURATION_DAYS}
+        step="1"
+        aria-describedby="duration-days-hint duration-days-error"
+      />
+      <div class="presets" role="group" aria-label="Common trial lengths">
+        {
+          presets.map((days) => (
+            <button type="button" class="preset" data-preset={days}>
+              {days} days
+            </button>
+          ))
+        }
+      </div>
+      <p class="error" id="duration-days-error" hidden></p>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="button" disabled data-submit>Calculate dates</button>
+      <button type="reset" class="button secondary">Reset</button>
+    </div>
+  </form>
+
+  <ResultPanel />
+</div>
+
+<script>
+  import { initTrialCalculator } from '../scripts/trial-calculator';
+
+  document.querySelectorAll<HTMLElement>('[data-trial-calculator]').forEach(initTrialCalculator);
+</script>
+
+<style>
+  .calculator {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  @media (min-width: 52rem) {
+    .calculator {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  form h2 {
+    margin-top: 0;
+  }
+
+  .field {
+    margin-bottom: 1.25rem;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+  }
+
+  .hint {
+    margin: 0 0 0.35rem;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+  }
+
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  input {
+    font: inherit;
+    min-height: 44px;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--color-muted);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    width: 100%;
+    max-width: 14rem;
+  }
+
+  input[aria-invalid='true'] {
+    border: 2px solid var(--color-error);
+  }
+
+  .error {
+    margin: 0.35rem 0 0;
+    color: var(--color-error);
+    font-weight: 600;
+  }
+
+  .error::before {
+    content: 'Error: ';
+  }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+
+  .preset {
+    font: inherit;
+    font-size: 0.9rem;
+    min-height: 36px;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .preset:hover,
+  .preset[aria-pressed='true'] {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .error-summary {
+    border: 2px solid var(--color-error);
+    background: var(--color-error-soft);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .error-summary p {
+    margin: 0.25rem 0;
+  }
+
+  .error-summary ul {
+    margin: 0.25rem 0;
+    padding-left: 1.25rem;
+  }
+
+  .error-summary a {
+    color: var(--color-error);
+    font-weight: 600;
+  }
+</style>

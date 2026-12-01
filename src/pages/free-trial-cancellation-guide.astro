@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Free Trial Cancellation Guide: A Checklist to Avoid Surprise Charges | TrialClock';
+const description =
+  'A practical checklist for cancelling a free trial before the first charge: find the renewal date, cancel the right way, and keep proof.';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Free trial cancellation guide',
+  description,
+  url: new URL('/free-trial-cancellation-guide/', Astro.site).href,
+};
+---
+
+<BaseLayout title={title} description={description} ogType="article" structuredData={structuredData}>
+  <article class="prose">
+    <h1>Free trial cancellation guide</h1>
+    <p class="lead">
+      Free trials turn into paid subscriptions automatically unless you cancel. Use this checklist to stay in control
+      and avoid paying for something you do not want.
+    </p>
+
+    <h2>When you start a trial</h2>
+    <ol>
+      <li>Note the start date and trial length, then <a href="/">calculate your last free day</a>.</li>
+      <li>Add a calendar reminder a few days before the expected first charge.</li>
+      <li>Save the confirmation email. It often states the exact renewal date and price.</li>
+      <li>Check the price and billing period you will be charged after the trial.</li>
+      <li>Find out how you subscribed: on the website, through the App Store, Google Play, or another provider.</li>
+    </ol>
+
+    <h2>Before the trial ends</h2>
+    <ol>
+      <li>Confirm the renewal date in your account's subscription or billing page.</li>
+      <li>Decide whether the service is worth the price.</li>
+      <li>Cancel at least a day before the expected first charge to allow for time zone differences.</li>
+    </ol>
+
+    <h2>How to cancel the right way</h2>
+    <ul>
+      <li>
+        <strong>Cancel where you subscribed.</strong> Subscriptions bought through an app store must usually be
+        cancelled in the app store settings, not in the app itself.
+      </li>
+      <li>
+        <strong>Deleting the app does not cancel.</strong> Removing an app or closing a tab leaves the subscription
+        active.
+      </li>
+      <li>
+        <strong>Finish the whole flow.</strong> Many cancellation pages show offers or surveys before the final
+        confirmation. Keep going until you see a clear confirmation.
+      </li>
+      <li>
+        <strong>Check access rules.</strong> Some services end access immediately when you cancel a trial; others let
+        you use it until the trial ends.
+      </li>
+    </ul>
+
+    <h2>After you cancel</h2>
+    <ol>
+      <li>Save or screenshot the cancellation confirmation and email.</li>
+      <li>Check that the subscription shows as cancelled or "will not renew".</li>
+      <li>Watch your bank or card statement around the expected charge date.</li>
+      <li>
+        If you are charged after cancelling, contact the provider's support with your confirmation. If that fails,
+        contact your bank or card issuer.
+      </li>
+    </ol>
+
+    <p class="notice">
+      Each provider sets its own rules. Read its terms or help pages for the exact cancellation steps and deadlines.
+      See <a href="/how-trial-periods-work/">how trial periods work</a> for why dates can differ.
+    </p>
+
+    <p><a class="cta" href="/">Calculate your trial dates</a></p>
+  </article>
+</BaseLayout>
