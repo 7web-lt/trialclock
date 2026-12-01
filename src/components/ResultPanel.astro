@@ -1,0 +1,156 @@
+---
+import { REMINDER_CHOICES } from '../lib/calendar-file';
+import { ASSUMPTION_TEXT } from '../site';
+---
+
+<section class="card result" aria-labelledby="result-heading" data-result>
+  <h2 id="result-heading">Your trial dates</h2>
+
+  <p class="visually-hidden" aria-live="polite" aria-atomic="true" data-result-announcer></p>
+
+  <div data-result-empty>
+    <p class="muted">Enter a start date and trial length to see your estimated last free day and first charge date.</p>
+    <noscript>
+      <p>
+        The calculator needs JavaScript. To work it out by hand: the last free day is the start date plus the trial
+        length minus one day, and the first charge is expected the day after that.
+      </p>
+    </noscript>
+  </div>
+
+  <div data-result-filled hidden>
+    <dl class="dates">
+      <div>
+        <dt>Trial starts (day 1)</dt>
+        <dd data-field="startDate"></dd>
+      </div>
+      <div>
+        <dt>Last free day <span class="tag">estimated</span></dt>
+        <dd data-field="lastFreeDay"></dd>
+      </div>
+      <div class="highlight">
+        <dt>Expected first charge <span class="tag">estimated</span></dt>
+        <dd data-field="expectedFirstChargeDate"></dd>
+        <p class="countdown" data-field="countdown"></p>
+      </div>
+    </dl>
+
+    <h3 class="actions-heading">Next steps</h3>
+    <ol class="checklist">
+      <li>Check the exact renewal date in your account or confirmation email.</li>
+      <li>Decide before your last free day whether you want to keep the subscription.</li>
+      <li>If not, cancel and save the cancellation confirmation.</li>
+    </ol>
+
+    <div class="reminder">
+      <label for="reminder-offset">Remind me</label>
+      <select id="reminder-offset" name="reminder" data-reminder>
+        {REMINDER_CHOICES.map((choice) => <option value={choice.value}>{choice.label}</option>)}
+      </select>
+      <button type="button" class="button" data-action="calendar">Add to calendar</button>
+    </div>
+
+    <div class="share-actions">
+      <button type="button" class="button secondary" data-action="copy">Copy results</button>
+      <button type="button" class="button secondary" data-action="share">Share link</button>
+    </div>
+    <p class="status" role="status" data-status></p>
+  </div>
+
+  <p class="notice">
+    <strong>Estimate only.</strong>{" "}
+    {ASSUMPTION_TEXT} Some services count from the exact sign-up time, use their own time zone, or charge when the
+    trial ends. Confirm the exact date with your provider.
+  </p>
+</section>
+
+<style>
+  .result h2 {
+    margin-top: 0;
+  }
+
+  .dates {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+  }
+
+  .dates > div {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+  }
+
+  .dates .highlight {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+  }
+
+  dt {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0.15rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-muted);
+  }
+
+  .countdown {
+    margin: 0.25rem 0 0;
+  }
+
+  .actions-heading {
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
+  }
+
+  .checklist {
+    margin-top: 0;
+    padding-left: 1.25rem;
+  }
+
+  .reminder,
+  .share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .reminder label {
+    font-weight: 600;
+  }
+
+  select {
+    font: inherit;
+    min-height: 44px;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+  }
+
+  .status {
+    min-height: 1.6em;
+    margin: 0.5rem 0 0;
+    font-weight: 600;
+    color: var(--color-primary-strong);
+  }
+
+  .notice {
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+  }
+</style>

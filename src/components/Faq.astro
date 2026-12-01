@@ -1,0 +1,36 @@
+---
+interface Props {
+  heading?: string;
+  items: { question: string; answer: string }[];
+}
+
+const { heading = 'Frequently asked questions', items } = Astro.props;
+---
+
+<section class="faq prose" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">{heading}</h2>
+  {
+    items.map((item) => (
+      <details>
+        <summary>{item.question}</summary>
+        <p>{item.answer}</p>
+      </details>
+    ))
+  }
+</section>
+
+<style>
+  details {
+    border-bottom: 1px solid var(--color-border);
+    padding-block: 0.75rem;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  details p {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ASSUMPTION_TEXT } from '../site';
+
+const title = 'About TrialClock';
+const description =
+  'TrialClock is a free, private tool that estimates when a free trial ends and when the first charge is expected.';
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="prose">
+    <h1>About TrialClock</h1>
+    <p class="lead">
+      TrialClock helps you avoid surprise subscription charges by showing when a free trial ends and when the first
+      payment is expected.
+    </p>
+
+    <h2>What it does</h2>
+    <ul>
+      <li>Calculates your last free day and expected first charge date from a start date and trial length.</li>
+      <li>Creates a calendar reminder you can add to any calendar app.</li>
+      <li>Lets you copy or share the result.</li>
+    </ul>
+
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It does not know your provider's exact terms. {ASSUMPTION_TEXT}</li>
+      <li>It does not send emails or notifications. Use the calendar reminder instead.</li>
+      <li>It does not cancel subscriptions for you or connect to your accounts.</li>
+    </ul>
+
+    <h2>Principles</h2>
+    <ul>
+      <li><strong>Private:</strong> everything runs in your browser. See the <a href="/privacy/">privacy page</a>.</li>
+      <li><strong>Honest:</strong> results are labelled as estimates and explained.</li>
+      <li><strong>Free:</strong> no sign-up and no payment.</li>
+    </ul>
+
+    <p><a class="cta" href="/">Open the calculator</a></p>
+  </article>
+</BaseLayout>
