@@ -57,15 +57,17 @@ npm run build      # astro check + static build into dist/
 npm run preview    # serve dist/
 ```
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → select this repository.
-2. Build settings: framework preset **Astro**, build command `npm run build`, output directory `dist`.
-3. Environment variables: `SITE_URL=https://your-domain.com` (used for canonical URLs, sitemap, robots, OG) and
-   `NODE_VERSION=22`.
-4. Production branch: `main`. Every pull request gets a preview URL automatically.
-5. Custom domains → add your domain (HTTPS is automatic).
-6. Submit `https://your-domain.com/sitemap-index.xml` in Google Search Console.
+`wrangler.jsonc` deploys the site as a Cloudflare Worker serving static assets: `npx wrangler deploy` runs
+`npm ci && npm run build` and uploads `dist` (with `_headers` and the custom 404 page).
+
+1. Cloudflare dashboard → Workers & Pages → Create → Import a repository → select this repository.
+   Keep the default deploy command `npx wrangler deploy`; no build command is needed.
+2. Variables (build): `SITE_URL=https://your-domain.com` (used for canonical URLs, sitemap, robots, OG).
+3. Production branch: `main`. Pull requests get preview builds.
+4. Settings → Domains & Routes → add your custom domain (HTTPS is automatic).
+5. Submit `https://your-domain.com/sitemap-index.xml` in Google Search Console.
 
 ## Analytics
 
