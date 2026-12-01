@@ -137,13 +137,14 @@ export function initTrialCalculator(root: HTMLElement): void {
     announcer.textContent = `Last free day: ${formatDisplayDate(result.lastFreeDay)}. Expected first charge: ${formatDisplayDate(result.expectedFirstChargeDate)}.`;
   }
 
+  // Trial details live in the URL fragment, which browsers never send to the server or in the Referer header.
   function shareUrl(result: TrialResult): string {
-    const url = new URL(window.location.href);
-    url.hash = '';
-    url.search = '';
-    url.searchParams.set(URL_PARAMS.startDate, result.startDate);
-    url.searchParams.set(URL_PARAMS.durationDays, String(result.durationDays));
-    if (reminderSelect.value !== DEFAULT_REMINDER) url.searchParams.set(URL_PARAMS.reminder, reminderSelect.value);
+    const params = new URLSearchParams();
+    params.set(URL_PARAMS.startDate, result.startDate);
+    params.set(URL_PARAMS.durationDays, String(result.durationDays));
+    if (reminderSelect.value !== DEFAULT_REMINDER) params.set(URL_PARAMS.reminder, reminderSelect.value);
+    const url = new URL(window.location.pathname, window.location.origin);
+    url.hash = params.toString();
     return url.href;
   }
 
@@ -152,10 +153,28 @@ export function initTrialCalculator(root: HTMLElement): void {
     window.history.replaceState(null, '', url);
   }
 
+  function applyUrlParams(): void {
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    const sharedStart = params.get(URL_PARAMS.startDate);
+    const sharedDays = params.get(URL_PARAMS.durationDays);
+    const sharedReminder = params.get(URL_PARAMS.reminder);
+    reminderSelect.value =
+      sharedReminder && REMINDER_CHOICES.some((choice) => String(choice.value) === sharedReminder)
+        ? sharedReminder
+        : DEFAULT_REMINDER;
+    if (sharedStart !== null || sharedDays !== null) {
+      startInput.value = sharedStart ?? '';
+      durationInput.value = sharedDays ?? '';
+      calculate({ fromUser: false });
+    }
+    syncPresets();
+  }
+
   function calculate({ fromUser }: { fromUser: boolean }): void {
     const validation = validateTrialInput(startInput.value, durationInput.value);
     if (!validation.ok) {
       clearResult();
+      updateUrl(null);
       if (fromUser) {
         showErrors(validation.errors);
         track('validation_error', { fields: Object.keys(validation.errors).join(',') });
@@ -250,17 +269,7 @@ export function initTrialCalculator(root: HTMLElement): void {
     setStatus((await copyText(url)) ? 'Share link copied to clipboard.' : `Copy this link: ${url}`);
   });
 
-  const params = new URLSearchParams(window.location.search);
-  const sharedStart = params.get(URL_PARAMS.startDate);
-  const sharedDays = params.get(URL_PARAMS.durationDays);
-  const sharedReminder = params.get(URL_PARAMS.reminder);
-  if (sharedReminder && REMINDER_CHOICES.some((choice) => String(choice.value) === sharedReminder)) {
-    reminderSelect.value = sharedReminder;
-  }
-  if (sharedStart !== null || sharedDays !== null) {
-    startInput.value = sharedStart ?? '';
-    durationInput.value = sharedDays ?? '';
-    calculate({ fromUser: false });
-  }
-  syncPresets();
+  window.addEventListener('hashchange', applyUrlParams);
+  query<HTMLButtonElement>(root, '[data-submit]').disabled = false;
+  applyUrlParams();
 }

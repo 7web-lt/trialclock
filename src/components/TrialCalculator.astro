@@ -6,7 +6,7 @@ const presets = [7, 14, 30, 90];
 ---
 
 <div class="calculator" data-trial-calculator>
-  <form class="card" method="get" action="/" novalidate aria-labelledby="form-heading" data-form>
+  <form class="card" novalidate aria-labelledby="form-heading" data-form>
     <h2 id="form-heading">Enter your trial details</h2>
 
     <div class="error-summary" role="alert" tabindex="-1" hidden data-error-summary>
@@ -60,7 +60,7 @@ const presets = [7, 14, 30, 90];
     </div>
 
     <div class="form-actions">
-      <button type="submit" class="button">Calculate dates</button>
+      <button type="submit" class="button" disabled data-submit>Calculate dates</button>
       <button type="reset" class="button secondary">Reset</button>
     </div>
   </form>

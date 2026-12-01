@@ -25,7 +25,8 @@ shifted on the UTC calendar, so results are identical in every browser time zone
 - Result panel with last free day, expected first charge and a countdown, announced to screen readers
 - Reset button
 - **Add to calendar** – downloads an all-day `.ics` reminder (on the last free day, or 2/3/7 days before the charge)
-- **Copy results** and **Share link** (`/?start=2025-03-01&days=7`, optional `&remind=3`); shared links auto-calculate
+- **Copy results** and **Share link** (`/#start=2025-03-01&days=7`, optional `&remind=3`); shared links auto-calculate.
+  Parameters live in the URL fragment so they are never sent to the host or in the Referer header
 - SEO pages, canonical URLs, Open Graph/Twitter metadata, JSON-LD, `sitemap-index.xml`, `robots.txt`
 - Pages render fully without JavaScript (the calculator explains the manual formula in `<noscript>`)
 
