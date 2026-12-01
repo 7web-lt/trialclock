@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // Set SITE_URL to the production domain (e.g. https://trialclock.com) in the hosting build settings.
-const site = process.env.SITE_URL ?? 'https://trialclock.pages.dev';
+const site = process.env.SITE_URL ?? 'https://trial-clock.com';
 
 export default defineConfig({
   site,
